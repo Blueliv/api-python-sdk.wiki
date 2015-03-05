@@ -120,18 +120,18 @@ Rate limit  	| 1/day
 ## SDKs
 We maintain a list of SDKs to access our API:
 
-* [Python](https://github.com/BluelivSecurity/api-python-sdk)
+* [Python](https://github.com/blueliv/api-python-sdk)
 
 ## Examples
-This section shows how to programmatically get the Blueliv data feed in a local environment. This example has been developed using Python 2.7 and the Python `requests` module and uses the `BluelivAPI` Python library, available <a href="https://github.com/BluelivSecurity/api-python-sdk" target="_blank">here</a>.
+This section shows how to programmatically get the Blueliv data feed in a local environment. This example has been developed using Python 2.7 and the Python `requests` module and uses the `BluelivAPI` Python library, available <a href="https://github.com/blueliv/api-python-sdk" target="_blank">here</a>.
 
 To get all data from our feed is as easy as periodically call the `update()` method from `BluelivAPI` class. This method asks for a date as input. This input can be None if it is the first time you are using the API or a saved date from the last successful request. Given this, the update will know if your local environment is out of date or not and will call to the optimal end-point to update your local environment.
 
 Three different resources are available:
 
 1. `/online`: Returns all online crimeservers. It is used to start or restart your local environment.
-2. `/last`: Return the last 15 minutes of updates. It should be used to update your local environment.
+2. `/last`: Return the last 6 hours of updates. It should be used to update your local environment.
 3. `/recent`: Returns the last 24 hours of updates. This is a recovery mechanism and should be used to update your local environment if the user loses
 the last updates.
 
-The Python code available <a href="https://github.com/BluelivSecurity/api-python-sdk/blob/master/example.py" target="_blank">here</a>, implements the behavior described above. Please note that this is a single call to Blueliv’s API. If you want to maintain your local data feed up-to-date, you may want to set-up a cron job for the effect.
+The Python code available <a href="https://github.com/blueliv/api-python-sdk/blob/master/example.py" target="_blank">here</a>, implements the behavior described above. Please note that this is a single call to Blueliv’s API. If you want to maintain your local data feed up-to-date, you may want to set-up a cron job for the effect.
