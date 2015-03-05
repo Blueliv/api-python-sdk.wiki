@@ -70,8 +70,8 @@ ated (**updated** field) and when new data will be available (**nextUpdate** fie
 			"firstSeenAt" : "2011-01-19T21:34:59+0100",
 			"lastSeenAt" : "2011-01-19T21:34:59+0100"
 		}, {
-			"url" : "http://0rrkut2012.je.ro/bot.exe",
-			"type" : "C_AND_C",
+			"url" : "http://b4rcl4yys.co/bot.exe",
+			"type" : "MALWARE",
 			"country" : "US",
 			"status" : "ONLINE",
 			"latitude" : 47.5839,
