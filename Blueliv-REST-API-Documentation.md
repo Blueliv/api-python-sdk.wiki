@@ -120,7 +120,7 @@ Rate limit  	| 1/day
 ## SDKs
 We maintain a list of SDKs to access our API:
 
-* [Python](https://github.com/blueliv/api-python-sdk)
+* [Python](https://github.com/BluelivSecurity/api-python-sdk)
 
 ## Examples
 This section shows how to programmatically get the Blueliv data feed in a local environment. This example has been developed using Python 2.7 and the Python `requests` module and uses the `BluelivAPI` Python library, available <a href="https://github.com/BluelivSecurity/api-python-sdk" target="_blank">here</a>.
