@@ -8,7 +8,7 @@ The use of this API will add Cyber Threat Intelligence to your existing data, ad
 
 ### Authentication
 
-Blueliv API may require authentication in some of the available resources. To authenticate himself, a given user must use his API token (get yours <a href="https://tracker.blueliv.com" target="_blank">here</a>), sent in the header of each HTTP request. For instance:
+Blueliv API may require authentication in some of the available resources. To authenticate himself, a given user must use his API token (get yours <a href="https://map.blueliv.com" target="_blank">here</a>), sent in the header of each HTTP request. For instance:
 
 ```
 GET /v1/crimeserver/online
