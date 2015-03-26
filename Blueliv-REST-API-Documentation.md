@@ -134,4 +134,4 @@ Three different resources are available:
 3. `/recent`: Returns the last 24 hours of updates. This is a recovery mechanism and should be used to update your local environment if the user loses
 the last updates.
 
-The Python code available <a href="https://github.com/BluelivSecurity/api-python-sdk/blob/master/example.py" target="_blank">here</a>, implements the behavior described above. Please note that this is a single call to Blueliv’s API. If you want to maintain your local data feed up-to-date, you may want to set-up a cron job for the effect.
+The Python code available <a href="https://github.com/BluelivSecurity/api-python-sdk/blob/master/examples/crimeservers.py" target="_blank">here</a>, implements the behavior described above. Please note that this is a single call to Blueliv’s API. If you want to maintain your local data feed up-to-date, you may want to set-up a cron job for the effect.
