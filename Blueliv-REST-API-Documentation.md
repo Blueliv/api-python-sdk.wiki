@@ -70,7 +70,7 @@ ated (**updated** field) and when new data will be available (**nextUpdate** fie
 			"firstSeenAt" : "2011-01-19T21:34:59+0100",
 			"lastSeenAt" : "2011-01-19T21:34:59+0100"
 		}, {
-			"url" : "http://b4rcl4yys.co/bot.exe",
+			"url" : "http://hjadaolsbdhasog90.com/bot.exe",
 			"type" : "MALWARE",
 			"country" : "US",
 			"status" : "ONLINE",
