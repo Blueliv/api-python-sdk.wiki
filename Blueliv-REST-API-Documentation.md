@@ -412,7 +412,7 @@ Rate limit  	| 2/10 minutes
 
 #### GET /v1/malware/recent
 
-Returns malwares analyzed during the last 24 hours.
+Returns malwares analyzed during the last hour.
 
 Information   	| &nbsp;
 ------------- 	| -------------
