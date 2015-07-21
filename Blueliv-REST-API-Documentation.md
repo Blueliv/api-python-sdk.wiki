@@ -91,6 +91,60 @@ Blueliv API resources are available through HTTP. They return JSON responses. Me
 
 Please note that sometimes one or more fields may not be present in the JSON object.
 
+
+* *Malware Hashes*  Data related to malwares that have been recently analyzed
+by our system. An example of a Malware Hash entity is shown below:
+
+```
+{
+"md5": "a06b370751682d6032da63f919b96831", // MD5 of the malware
+"sha1": "236fd9fc576ccb26c23830a2b07ed38c16f83de8", // SHA1 of the malware 
+"sha256": "3b38de63892798a7ca90e3816b3960120cc616487aca940c05159960a3510e4d", // SHA256 of the malware
+"analyzedAt": "2015-􀀀07􀀀-09T15:11:21+0000", // Date when the malware was analyzed by Blueliv
+"firstSeenAt": "2015-􀀀07􀀀-09T14:11:21+0000", // Date when the malware was seen for the first time
+"fileType": "PE32 executable (GUI) Intel 80386, for MS Windows", // Type of file
+"fileSize": 57344, // Size of the malware in Bytes
+"malwareType": "TINBA", // Malware classification
+"confidence": "HIGH", // Classification confidence
+"architecture": "WIN32", // The type of architecture where the malware is executed.
+"signatures": [{
+description : "One or more applications have crashed during the analyasis : Error
+: Explorer .EXE (C: \Windows\Explorer .EXE) 􀀀 Application Crashing Events" ,
+name: "Application Crashing Events" ,
+severity : 1
+},
+{
+description : "The sample installs itself to autorun at Windows startup to
+asure the persistence in the infected machine in every system restart " ,
+name: "Persistence" ,
+severity : 2
+},
+{
+description : "File has been ident i f ied by AntiVirus " ,
+name: "Antivirus Matched" ,
+severity : 3
+}]
+}
+```
+
+
+* *Hacktivism*  Data related to the number of hacktivism tweets recently created. Blueliv provides two types of feeds: the first one contains the most popular hacktivism hashtags and the second one contains the countries where more number of hacktivism tweets are coming from. An example of a these two kinds of entities are shown below:
+
+```
+{
+"name": "United States", //  Country where the Hacktivism tweet was published (Full country name version)
+"iso": "US", // Country where the Hacktivism tweet was published (ISO-3166-1, 2-characters version)
+"total": 409 // Number of Hacktivism tweets in this country
+}
+```
+
+```
+{
+"hashTag": "opseaworld", //  Hacktivism hashtag
+"total": 139805 // Total number of tweets using this hashtag
+}
+```
+
 ### Resources overview
 
 Below you can find an overview of all the resources available through our API. Please note that some resources are not available through the free API.
@@ -108,6 +162,15 @@ Resources   			| Response format	| Authentication 	| Rate limit		| Free API
 /v1/crimeserver/recent 	| JSON 				| Yes				| 2 Requests/1h		| 1 Requests/24h
 /v1/crimeserver/online 	| JSON 				| Yes				| 2 Requests/24h	| 1 Requests/24h 
 /v1/crimeserver/test 	| JSON 				| Yes				| -					| -
+/v1/malware/lastday 	| JSON 				| Yes				| 2 Requests/24h					| -
+/v1/malware/last 	| JSON 				| Yes				| 2 Requests/15m					| -
+/v1/malware/recent 	| JSON 				| Yes				| 2 Requests/1h					| -
+/v1/hacktivism/ops/last 	| JSON 				| Yes				| 2 Requests/1h					| -
+/v1/hacktivism/ops/recent 	| JSON 				| Yes				| 2 Requests/24h					| -
+/v1/hacktivism/ops/current 	| JSON 				| Yes				| 2 Requests/1h					| -
+/v1/hacktivism/country/last 	| JSON 				| Yes				| 2 Requests/1h					| -
+/v1/hacktivism/country/recent 	| JSON 				| Yes				| 2 Requests/24h					| -
+/v1/hacktivism/country/current 	| JSON 				| Yes				| 2 Requests/1h					| -
 
 Test resources (/{resource}/test) may be used for debug purposes. They have no rate limit.
 
@@ -292,6 +355,191 @@ Information   	| &nbsp;
 Authentication  | Yes
 Rate limit  	| 3/24 hours
 Free API 		| 1/24 hours
+
+
+### Malware Hashes
+
+The information provided by the Malware Hashes resources is cached for 10 minutes in /last resource, 1 hour in /recent and 1 day in /lastday. Requesting more often than that, it will not return any more data, and will count against your rate limit usage. All end-points return the same JSON structure, shown below. Metadata fields are included in the response in order to provide information on when this data was generated (updated field) and when new data will be available (nextUpdate field).
+
+```
+{
+	"malwares" : [{
+		"md5": "a06b370751682d6032da63f919b96831", // MD5 of the malware
+		"sha1": "236fd9fc576ccb26c23830a2b07ed38c16f83de8", // SHA1 of the malware 
+		"sha256": "3b38de63892798a7ca90e3816b3960120cc616487aca940c05159960a3510e4d", // SHA256 of the malware
+		"analyzedAt": "2015-􀀀07􀀀-09T15:11:21+0000", // Date when the malware was analyzed by Blueliv
+		"firstSeenAt": "2015-􀀀07􀀀-09T14:11:21+0000", // Date when the malware was seen for the first time
+		"fileType": "PE32 executable (GUI) Intel 80386, for MS Windows", // Type of file
+		"fileSize": 57344, // Size of the malware in Bytes
+		"malwareType": "TINBA", // Malware classification
+		"confidence": "HIGH", // Classification confidence
+		"architecture": "WIN32", // The type of architecture where the malware is executed.
+		"signatures": [{
+			description : "One or more applications have crashed during the analyasis : Error
+			: Explorer .EXE (C: \Windows\Explorer .EXE) 􀀀 Application Crashing Events" ,
+			name: "Application Crashing Events" ,
+			severity : 1
+			},
+			{
+			description : "The sample installs itself to autorun at Windows startup to
+			asure the persistence in the infected machine in every system restart " ,
+			name: "Persistence" ,
+			severity : 2
+			},
+			{
+			description : "File has been ident i f ied by AntiVirus " ,
+			name: "Antivirus Matched" ,
+			severity : 3
+			}]
+		}
+	],
+	"meta": {
+		"totalSize": 2,
+		"updated": "2015-01-21T15:55:01+0000",
+		"nextUpdate": "2015-01-21T16:10:01+0000"
+	}
+}
+```
+
+#### GET /v1/malware/last
+
+Returns malware analyzed during the last 10 minutes.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/10 minutes
+
+#### GET /v1/malware/recent
+
+Returns malwares analyzed during the last 24 hours.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/1 hours
+
+#### GET /v1/malware/lastday
+
+Returns malwares analyzed during the last 24 hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/24 hours
+
+### Hacktivism
+
+The information provided by the Hacktivism resources is cached for 1 hour in /last resource, 24 hour in /recent and 1 hour in /current. Requesting more often than that, it will not return any more data, and will count against your
+rate limit usage. All end-points return the same JSON structure, shown below. Metadata fields are included in the response in order to provide information on when this data was generated (updated field) and when new data will be available (nextUpdate field).
+
+```
+{
+	"countries" : [{
+			"name" : "United States",
+			"iso" : "US",
+			"total" : 251
+		},{
+			"name" : "Japan",
+			"iso" : "JP",
+			"total" : 113
+		},{
+			"name" : "Greece",
+			"iso" : "GR",
+			"total" : 21
+		}
+	],
+	"rangeStart" : "2015-􀀀07-􀀀10T09:00:00+0000",
+	"rangeEnd" : "2015􀀀-07-􀀀10T10:00:00+0000",
+	"meta": {
+		"totalSize": 385,
+		"updated": "2015-01-21T15:55:01+0000",
+		"nextUpdate": "2015-01-21T16:10:01+0000"
+	}
+}
+```
+
+```
+{
+	"hashtags" : [{
+			"hashTag" : "opseaworld",
+			"total" : 251
+		},{
+			"hashTag" : "opkkk",
+			"total" : 203
+		},{
+			"hashTag" : "opkillingbay",,
+			"total" : 143
+		}
+	],
+	"rangeStart" : "2015-􀀀07-􀀀10T09:00:00+0000",
+	"rangeEnd" : "2015􀀀-07-􀀀10T10:00:00+0000",
+	"meta": {
+		"totalSize": 385,
+		"updated": "2015-01-21T15:55:01+0000",
+		"nextUpdate": "2015-01-21T16:10:01+0000"
+	}
+}
+```
+
+#### GET /v1/hacktivism/ops/last
+
+Returns the more popular hacktivism hashtags during the last hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/1 hours
+
+#### GET /v1/hacktivism/ops/recent
+
+Returns the more popular hacktivism hashtags during the last 24 hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/24 hours
+
+#### GET /v1/hacktivism/ops/current
+
+Returns the more popular hacktivism hashtags during the last 30 days. In
+this case the data is updated every hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/1 hours
+
+#### GET /v1/hacktivism/country/last
+
+Returns the countries where more tweets are coming from during the last 1
+hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/1 hours
+
+#### GET /v1/hacktivism/country/current
+
+Returns the countries where more tweets are coming from during the last
+24 hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/24 hours
+
+
+#### GET /v1/hacktivism/country/recent
+
+Returns the countries where more tweets are coming from during the last
+30 days. This data is updated every hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/24 hours
 
 ## SDKs
 We maintain a list of SDKs to access our API:
