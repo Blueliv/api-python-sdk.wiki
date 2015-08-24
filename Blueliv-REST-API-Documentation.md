@@ -147,30 +147,30 @@ severity : 3
 
 ### Resources overview
 
-Below you can find an overview of all the resources available through our API. Please note that some resources are not available through the free API.
+Below you can find an overview of all the resources available through our API. Please note that some resources are not available through the free API. Authentication is mandatory for all the available resources. The response format is JSON.
 
-Resources   			| Response format	| Authentication 	| Rate limit		| Free API
-------------------------| ------------------| ------------------| ------------------| -----------
-/v1/ip/pos/last 		| JSON 				| Yes				| 2 Requests/10m	| Not available
-/v1/ip/recent 			| JSON 				| Yes				| 2 Requests/1h		| Not available
-/v1/ip/last 			| JSON 				| Yes				| 2 Requests/10m	| Not available
-/v1/ip/recent 			| JSON 				| Yes				| 2 Requests/1h		| Not available
-/v1/ip/full/last 		| JSON 				| Yes				| 2 Requests/10m	| Not available
-/v1/ip/full/recent 		| JSON 				| Yes				| 2 Requests/1h		| Not available
-/v1/ip/test		 		| JSON 				| Yes				| -					| -
-/v1/crimeserver/last 	| JSON 				| Yes				| 2 Requests/15m	| 4 Requests/24h
-/v1/crimeserver/recent 	| JSON 				| Yes				| 2 Requests/1h		| 1 Requests/24h
-/v1/crimeserver/online 	| JSON 				| Yes				| 2 Requests/24h	| 1 Requests/24h 
-/v1/crimeserver/test 	| JSON 				| Yes				| -					| -
-/v1/malware/lastday 	| JSON 				| Yes				| 2 Requests/24h					| -
-/v1/malware/last 	| JSON 				| Yes				| 2 Requests/15m					| -
-/v1/malware/recent 	| JSON 				| Yes				| 2 Requests/1h					| -
-/v1/hacktivism/ops/last 	| JSON 				| Yes				| 2 Requests/1h					| -
-/v1/hacktivism/ops/recent 	| JSON 				| Yes				| 2 Requests/24h					| -
-/v1/hacktivism/ops/current 	| JSON 				| Yes				| 2 Requests/1h					| -
-/v1/hacktivism/country/last 	| JSON 				| Yes				| 2 Requests/1h					| -
-/v1/hacktivism/country/recent 	| JSON 				| Yes				| 2 Requests/24h					| -
-/v1/hacktivism/country/current 	| JSON 				| Yes				| 2 Requests/1h					| -
+Resources               | Rate limit        | Free API
+------------------------| ------------------| ------------------|
+/v1/ip/pos/last         | 2 Requests/10m    | Not available
+/v1/ip/recent           | 2 Requests/1h     | Not available
+/v1/ip/last             | 2 Requests/10m    | Not available
+/v1/ip/recent           | 2 Requests/1h     | Not available
+/v1/ip/full/last        | 2 Requests/10m    | Not available
+/v1/ip/full/recent      | 2 Requests/1h     | Not available
+/v1/ip/test             | -                 | -
+/v1/crimeserver/last    | 2 Requests/15m    | 4 Requests/24h
+/v1/crimeserver/recent  | 2 Requests/1h     | 1 Requests/24h
+/v1/crimeserver/online  | 2 Requests/24h    | 1 Requests/24h 
+/v1/crimeserver/test    | -                 | -
+/v1/malware/lastday     | 2 Requests/24h                    | -
+/v1/malware/last    | 2 Requests/15m                    | -
+/v1/malware/recent  | 2 Requests/1h                 | -
+/v1/hacktivism/ops/last     | 2 Requests/1h                 | -
+/v1/hacktivism/ops/recent   | 2 Requests/24h                    | -
+/v1/hacktivism/ops/current  | 2 Requests/1h                 | -
+/v1/hacktivism/country/last     | 2 Requests/1h                 | -
+/v1/hacktivism/country/recent   | 2 Requests/24h                    | -
+/v1/hacktivism/country/current  | 2 Requests/1h                 | -
 
 Test resources (/{resource}/test) may be used for debug purposes. They have no rate limit.
 
