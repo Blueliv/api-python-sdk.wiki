@@ -157,7 +157,7 @@ Resources               | Rate limit        | Free API
 /v1/ip/recent           | 2 Requests/1h     | Not available
 /v1/ip/full/last        | 2 Requests/10m    | Not available
 /v1/ip/full/recent      | 2 Requests/1h     | Not available
-/v1/ip/test             | -                 | -
+/v1/ip/test             | -                 | Not available
 /v1/crimeserver/last    | 2 Requests/15m    | 4 Requests/24h
 /v1/crimeserver/recent  | 2 Requests/1h     | 1 Requests/24h
 /v1/crimeserver/online  | 2 Requests/24h    | 1 Requests/24h 
