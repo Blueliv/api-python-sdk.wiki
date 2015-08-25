@@ -417,7 +417,7 @@ Returns malwares analyzed during the last hour.
 Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
-Rate limit  	| 2/1 hours
+Rate limit  	| 2/1 hour
 
 #### GET /v1/malware/lastday
 
@@ -518,7 +518,7 @@ hour.
 Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
-Rate limit  	| 2/1 hours
+Rate limit  	| 2/1 hour
 
 #### GET /v1/hacktivism/country/current
 
