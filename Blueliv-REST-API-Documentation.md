@@ -243,7 +243,7 @@ Returns Bot IPs’ updates - only POS botnets - collected during the last 60 min
 Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
-Rate limit  	| 3/24 hours
+Rate limit  	| 2/1 hour
 Free API 		| Not available
 
 #### GET /v1/ip/last
@@ -263,7 +263,7 @@ Returns Bot IPs’ updates - everything except POS botnets - collected during th
 Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
-Rate limit  	| 3/24 hours
+Rate limit  	| 2/1 hour
 Free API 		| Not available
 
 #### GET /v1/ip/full/last
@@ -283,7 +283,7 @@ Returns full Bot IPs’ updates collected during the last 60 minutes.
 Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
-Rate limit  	| 3/24 hours
+Rate limit  	| 2/1 hour
 Free API 		| Not available
 
 
