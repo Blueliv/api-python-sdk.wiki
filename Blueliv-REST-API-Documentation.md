@@ -161,16 +161,16 @@ Resources               | Rate limit        | Free API
 /v1/crimeserver/last    | 2 Requests/15m    | 4 Requests/24h
 /v1/crimeserver/recent  | 2 Requests/1h     | 1 Requests/24h
 /v1/crimeserver/online  | 2 Requests/24h    | 1 Requests/24h 
-/v1/crimeserver/test    | -                 | -
-/v1/malware/lastday     | 2 Requests/24h                    | -
-/v1/malware/last    | 2 Requests/15m                    | -
-/v1/malware/recent  | 2 Requests/1h                 | -
-/v1/hacktivism/ops/last     | 2 Requests/1h                 | -
-/v1/hacktivism/ops/recent   | 2 Requests/24h                    | -
-/v1/hacktivism/ops/current  | 2 Requests/1h                 | -
-/v1/hacktivism/country/last     | 2 Requests/1h                 | -
-/v1/hacktivism/country/recent   | 2 Requests/24h                    | -
-/v1/hacktivism/country/current  | 2 Requests/1h                 | -
+/v1/crimeserver/test    | Unlimited                 | Unlimited
+/v1/malware/lastday     | 2 Requests/24h                    | Not available
+/v1/malware/last    | 2 Requests/15m                    | Not available
+/v1/malware/recent  | 2 Requests/1h                 | Not available
+/v1/hacktivism/ops/last     | 2 Requests/1h                 | Not available
+/v1/hacktivism/ops/recent   | 2 Requests/24h                    | Not available
+/v1/hacktivism/ops/current  | 2 Requests/1h                 | Not available
+/v1/hacktivism/country/last     | 2 Requests/1h                 | Not available
+/v1/hacktivism/country/recent   | 2 Requests/24h                    | Not available
+/v1/hacktivism/country/current  | 2 Requests/1h                 | Not available
 
 Test resources (/{resource}/test) may be used for debug purposes. They have no rate limit.
 
