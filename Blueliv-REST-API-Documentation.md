@@ -145,6 +145,40 @@ severity : 3
 }
 ```
 
+
+* *Attacking IPs*  Data related to the ips that are attacking/scanning services of other ips. An example of a these two kinds of entities are shown below:
+
+```
+{
+  "_id":"56978dc0e4b0569c8d6f3b96", // Value that uniquely identify an attack event
+  "attackType":"SERVICE_SCAN", // Taxonomi of the attack
+  "firstEvent":"2016-01-14T11:53:58+0000", // A timestamp specifying when was the first event of the attack
+  "lastEvent":"2016-01-14T11:56:06+0000", // A timestamp specifying when was the last event of the attack
+  "numEvents":2, // Number of events related to this attack
+  "source":{ // Information about the ip, port and location of attack’s source
+    "ip":"188.214.58.237", // This is the attacking IP
+    "country":"RO", // Country where the attacking IP was observed (two letters, ISO-3166)
+    "countryName":"Romania", // The full country name in which the attacking IP was observed
+    "port":[58522,52927], // List of ports used by the source to communicate with the targeted IP
+    "latitude":46.0, // The latitude in which the attacking IP was last observed
+    "longitude":25.0 // The longitude in which the attacking IP was last observed
+  },
+  "destination":{ // Information about the ip, port, service used and location of attack’s target
+    "ip":"xxx.xxx.6.209", // This is the ofuscated target IP of the attack
+    "country":"GB", // Country where the target IP was observed (two letters, ISO-3166)
+    "countryName":"United Kingdom", // The full country name in which the target IP was observed
+    "city":"London", // The city in which the target IP was observed
+    "port":[22], // List of ports used to stablish the communiction with the source
+    "serviceName":["ssh"], // List of services used in the communication. These are related with the list of ports
+    "latitude":51.5144, // The latitude in which the target IP was last observed
+    "longitude":-0.0941 // The longitude in which the target IP was last observed
+  },
+  "createdAt":"2016-01-14T12:00:00+0000", // The timestamp of when the attack was created
+  "updatedAt":"2016-01-14T12:00:00+0000" // The timestamp of when the attack was updated
+}
+```
+
+
 ### Resources overview
 
 Below you can find an overview of all the resources available through our API. Please note that some resources are not available through the free API. Authentication is mandatory for all the available resources. The response format is JSON.
@@ -171,6 +205,8 @@ Resources               | Rate limit        | Free API
 /v1/hacktivism/country/last     | 2 Requests/1h                 | Not available
 /v1/hacktivism/country/recent   | 2 Requests/24h                    | Not available
 /v1/hacktivism/country/current  | 2 Requests/1h                 | Not available
+/v1/attack/last         | 2 Requests/10m   | Not available
+/v1/attack/recent       | 2 Requests/1h    | Not available
 
 Test resources (/{resource}/test) may be used for debug purposes. They have no rate limit.
 
@@ -540,6 +576,72 @@ Information   	| &nbsp;
 ------------- 	| -------------
 Authentication  | Yes
 Rate limit  	| 2/24 hours
+
+
+### Attacking IPs
+
+The information provided by the Attacking IPs resources is cached for 1 hour in /recent resource and 10 minutes in /last. Requesting more often than that, it will not return any more data, and will count against your rate limit usage. All end-points return the same JSON structure, shown below. Metadata fields are included in the response in order to provide information on when this data was generated (updated field) and when new data will be available (nextUpdate field).
+
+```
+{
+  "attacks": [
+    {
+      "_id":"56978dc0e4b0569c8d6f3b96",
+      "attackType":"SERVICE_SCAN",
+      "firstEvent":"2016-01-14T11:53:58+0000",
+      "lastEvent":"2016-01-14T11:56:06+0000",
+      "numEvents":2,
+      "source":{
+        "ip":"188.214.58.237",
+        "country":"RO",
+        "countryName":"Romania",
+        "port":[58522,52927],
+        "latitude":46.0,
+        "longitude":25.0
+      },
+      "destination":{
+        "ip":"xxx.xxx.6.209",
+        "country":"GB",
+        "countryName":"United Kingdom",
+        "city":"London",
+        "port":[22],
+        "serviceName":["ssh"],
+        "latitude":51.5144,
+        "longitude":-0.0941
+      },
+      "createdAt":"2016-01-14T12:00:00+0000",
+      "updatedAt":"2016-01-14T12:00:00+0000"
+    }
+  ],
+  "meta":{
+    "totalSize":1,
+    "updated":"2016-01-21T00:00:00+0000",
+    "nextUpdate":"2016-01-21T00:10:00+0000"
+  }
+}
+```
+
+#### GET /v1/attack/last
+
+Returns the attacking ips from during the last
+10 minutes. This data is updated every 10 minutes.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/15 minutes
+
+
+#### GET /v1/attack/recent
+
+Returns the attacking ips from during the last
+1 hour. This data is updated every hour.
+
+Information   	| &nbsp;
+------------- 	| -------------
+Authentication  | Yes
+Rate limit  	| 2/1 hour
+
 
 ## SDKs
 We maintain a list of SDKs to access our API:
